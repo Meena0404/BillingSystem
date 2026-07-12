@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <h1>Billing Dashboard</h1>
+
+    <div class="dashboard">
+      <div class="card">
+        <h2>Total Products</h2>
+        <h3>{{ total_products }}</h3>
+      </div>
+
+      <div class="card">
+        <h2>Total Orders</h2>
+        <h3>{{ total_orders }}</h3>
+      </div>
+
+      <div class="card">
+        <h2>Total Revenue</h2>
+        <h3>₹ {{ total_revenue }}</h3>
+      </div>
+
+      <div class="card">
+        <h2>Low Stock</h2>
+        <h3>{{ low_stock }}</h3>
+      </div>
+    </div>
+
+    <hr />
+
+    <h2>Recent Purchases</h2>
+
+    <table border="1" cellpadding="10">
+      <tr>
+        <th>ID</th>
+        <th>Customer</th>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Total</th>
+      </tr>
+
+      {% for purchase in recent_purchases %}
+      <tr>
+        <td>{{ purchase.id }}</td>
+        <td>{{ purchase.customer_email }}</td>
+        <td>{{ purchase.product_name }}</td>
+        <td>{{ purchase.quantity }}</td>
+        <td>₹ {{ purchase.unit_price }}</td>
+        <td>₹ {{ purchase.total_price }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>

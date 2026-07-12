@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Billing System</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+
+  <body>
+    <h1>Billing System</h1>
+
+    <form action="/generate-bill" method="post">
+      <h3>Customer Details</h3>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" required />
+      </div>
+
+      <hr />
+
+      <h3>Products</h3>
+
+      <div id="products">
+        <div class="product-row">
+          <label>Product</label>
+
+          <select name="product_id">
+            {% for product in products %}
+            <option value="{{ product.product_id }}">{{ product.name }}</option>
+            {% endfor %}
+          </select>
+
+          <label class="qty-label">Qty</label>
+          <input type="number" name="quantity" min="1" value="1" required />
+        </div>
+      </div>
+
+      <br />
+
+      <button type="button" onclick="addProductRow()">Add New Product</button>
+
+      <hr />
+
+      <h3>Denominations</h3>
+
+      <table class="denomination-table">
+        <tr>
+          <td>₹500</td>
+          <td><input type="number" min="0" /></td>
+        </tr>
+        <tr>
+          <td>₹200</td>
+          <td><input type="number" min="0" /></td>
+        </tr>
+        <tr>
+          <td>₹100</td>
+          <td><input type="number" min="0" /></td>
+        </tr>
+        <tr>
+          <td>₹50</td>
+          <td><input type="number" min="0" /></td>
+        </tr>
+        <tr>
+          <td>₹20</td>
+          <td><input type="number" min="0" /></td>
+        </tr>
+        <tr>
+          <td>₹10</td>
+          <td><input type="number" min="0" /></td>
+        </tr>
+        <tr>
+          <td>₹5</td>
+          <td><input type="number" min="0" /></td>
+        </tr>
+        <tr>
+          <td>₹2</td>
+          <td><input type="number" min="0" /></td>
+        </tr>
+        <tr>
+          <td>₹1</td>
+          <td><input type="number" min="0" /></td>
+        </tr>
+      </table>
+
+      <hr />
+
+      <div class="form-group">
+        <label>Paid Amount</label>
+        <input type="number" name="paid_amount" min="0" step="0.01" required />
+      </div>
+
+      <br />
+
+      <button type="submit">Generate Bill</button>
+    </form>
+
+    <script src="/static/js/script.js"></script>
+  </body>
+</html>

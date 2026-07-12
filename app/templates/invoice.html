@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Billing System</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <h1>Billing Invoice</h1>
+
+    <hr />
+
+    <h3>Customer</h3>
+
+    <p>{{ customer }}</p>
+
+    <hr />
+
+    <table border="1" cellpadding="8">
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Total</th>
+      </tr>
+
+      {% for item in items %}
+      <tr>
+        <td>{{ item.product }}</td>
+        <td>₹ {{ item.price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹ {{ item.total }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <br />
+
+    <h3>Subtotal : ₹ {{ subtotal }}</h3>
+
+    <h3>GST (18%) : ₹ {{ gst }}</h3>
+
+    <h2>Grand Total : ₹ {{ grand_total }}</h2>
+    <h3>Paid Amount : ₹ {{ paid_amount }}</h3>
+
+    <h2>Balance : ₹ {{ balance }}</h2>
+    <br /><br />
+
+    <a href="{{ pdf_url }}" download>
+      <button>Download Invoice PDF</button>
+    </a>
+  </body>
+</html>
